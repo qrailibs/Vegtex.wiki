@@ -21,7 +21,7 @@ new vegtex.VegtexStyle((Style) => ({
 ## Style properties
 Style properties is used to describe style of some state. Style properties passed to VegtexStyle callback as `Style` argument.
 All available style properties:
-- `Style.Width`
+- `Style.Width` - width
     - `Style.Width.px(number)`
     - `Style.Width.rem(number)`
     - `Style.Width.em(number)`
@@ -29,7 +29,7 @@ All available style properties:
     - `Style.Width.vh(number)`
     - `Style.Width.percent(number)`
     - `Style.Width.fill`
-- `Style.MinWidth`
+- `Style.MinWidth` - minimum allowed width
     - `Style.MinWidth.px(number)`
     - `Style.MinWidth.rem(number)`
     - `Style.MinWidth.em(number)`
@@ -37,7 +37,7 @@ All available style properties:
     - `Style.MinWidth.vh(number)`
     - `Style.MinWidth.percent(number)`
     - `Style.MinWidth.fill`
-- `Style.MaxWidth`
+- `Style.MaxWidth` - maximum allowed width
     - `Style.MaxWidth.px(number)`
     - `Style.MaxWidth.rem(number)`
     - `Style.MaxWidth.em(number)`
@@ -45,3 +45,13 @@ All available style properties:
     - `Style.MaxWidth.vh(number)`
     - `Style.MaxWidth.percent(number)`
     - `Style.MaxWidth.fill`
+- `Style.Height` - height
+    - `Style.Height.px(number)`
+    - `Style.Height.rem(number)`
+    - `Style.Height.em(number)`
+    - `Style.Height.vw(number)`
+    - `Style.Height.vh(number)`
+    - `Style.Height.percent(number)`
+    - `Style.Height.fill`
+- `Style.AutoContent` - apply auto-flow to the content (*display: flex*)
+- `Style.Custom(cssProp, cssValue)` - apply custom css property and value 
