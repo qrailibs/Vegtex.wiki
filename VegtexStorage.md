@@ -1,7 +1,6 @@
-# VegtexStorage
 `VegtexStorage` is the class that allows to create state management storage. 
 
-## State
+# State
 Example of creating empty storage:
 ```js
 import vegtex from 'vegtex'
@@ -9,7 +8,8 @@ import vegtex from 'vegtex'
 const global = new vegtex.VegtexStorage()
 ```
 
-## API Reference. Options
+# API Referencd
+## Options
 `state` - current state
 ```js
 const global = new vegtex.VegtexStorage({
@@ -41,7 +41,7 @@ const global = new vegtex.VegtexStorage({
 ***
 `events` - storage events
 
-## API Reference. Methods
+## Methods
 `createAction(name)` - create new action in storage:
 ```js
 const global = new vegtex.VegtexStorage()
