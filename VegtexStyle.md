@@ -1,10 +1,9 @@
-# VegtexStyle
 `VegtexStyle` is the class that allows to create styling without writing any CSS
 
-## Creating style
+# Creating style
 Example of creating
 
-## Style states
+# Style states
 When creating style, firstly you define states and after properties of each style. The base state of style is `:host`.
 Also any other CSS states can be defined, for example:
 - `:hover` - state when element is under cursor
@@ -18,7 +17,7 @@ new vegtex.VegtexStyle((Style) => ({
 )})
 ```
 
-## Style properties
+# Style properties
 Style properties is used to describe style of some state. Style properties passed to VegtexStyle callback as `Style` argument.
 All available style properties:
 - `Style.Width` - width
