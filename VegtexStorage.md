@@ -8,7 +8,13 @@ import vegtex from 'vegtex'
 const global = new vegtex.VegtexStorage()
 ```
 
-# API Referencd
+# Actions
+
+# Mutations
+
+# Events
+
+# API Reference
 ## Options
 `state` - current state
 ```js
