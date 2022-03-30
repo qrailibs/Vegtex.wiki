@@ -1,21 +1,102 @@
 `VegtexStyle` is the class that allows to create styling without writing any CSS
 
 # Creating style
-Example of creating
-
-# Style states
-When creating style, firstly you define states and after properties of each style. The base state of style is `:host`.
-Also any other CSS states can be defined, for example:
-- `:hover` - state when element is under cursor
-- `:focus`, `:focus-visible`, `:focus-within` - state when element is in focus
-Example:
+Example of creating simple style with also hover styling:
 ```js
 // Text color is black, but when element is under cursor, text color is grey
-new vegtex.VegtexStyle((Style) => ({
+const style = new vegtex.VegtexStyle((Style) => ({
+    ':host': [ Style.TextColor.rgb(0, 0, 0) ],
+    ':hover': [ Style.TextColor.rgb(60, 60, 60) ]
+
+    /* 'STATE OR SELECTOR': [ /* Style PROPS */ ] */
+)})
+```
+# Using style
+## Getting CSS
+After creating the style you can get it's CSS to paste in some `<style>`:
+```js
+const style = new vegtex.VegtexStyle((Style) => ({
     ':host': [ Style.TextColor.rgb(0, 0, 0) ],
     ':hover': [ Style.TextColor.rgb(60, 60, 60) ]
 )})
+
+console.log(style.css('my-component')) 
+// my-component { color: rgb(0, 0, 0); } 
+// my-component:hover { color: rgb(60, 60, 60); }
 ```
+
+## Getting inline CSS
+Or also you can get inline CSS to use it in your HTML:
+```js
+const style = new vegtex.VegtexStyle((Style) => ({
+    ':host': [ Style.TextColor.rgb(0, 0, 0) ]
+)})
+
+console.log(`<p style="${style}">Hi</p>`) // <p style="color: rgb(0, 0, 0);">Hi</p>
+```
+**Note**: when you get inline CSS, you getting only the `:host` state props exported, as inline css doesn't allows to use pseudo-classes.
+
+## Using to style component childs
+The main thing for which `VegtexStyle` is used is to style the component childs. There is two ways to do it:
+
+### 1. Styling inline
+The first way to style component childs is by creating a separated style for each styled element and using it inline. 
+Example:
+```js
+import vegtex from 'vegtex'
+
+const titleStyle = new vegtex.VegtexStyle((Style) => ({
+    ':host': [
+        Style.TextColor.rgba(0, 0, 0, 1),
+        Style.Margin.Bottom.px(15)
+    ]
+}))
+const textStyle = new vegtex.VegtexStyle((Style) => ({
+    ':host': [
+        Style.TextColor.rgba(0, 0, 0, 0.6)
+    ]
+}))
+
+new vegtex.VegtexComponent('my-component', {
+    template() {
+        return `
+            <h1 style="${titleStyle}">Заголовок</h1>
+            <p style="${textStyle}">Какой-либо текст</p>
+        `
+    }
+})
+```
+
+### 2. Styling by states
+The second way to style child comppnents is styling by using CSS selectors inside states. Example:
+```js
+import vegtex from 'vegtex'
+
+new vegtex.VegtexComponent('my-component', {
+    template() {
+        return `
+            <h1>Заголовок</h1>
+            <p>Какой-либо текст</p>
+        `
+    },
+    style: (Style) => ({
+        ' > h1': [
+            Style.TextColor.rgba(0, 0, 0, 1),
+            Style.Margin.Bottom.px(15)
+        ]
+        ' > p': [
+            Style.TextColor.rgba(0, 0, 0, 0.6)
+        ]
+    })
+})
+```
+
+# Style states
+When creating style, firstly you define states and after properties of each style. The base state of style is `:host`.
+Also any other CSS states can be defined.
+Known states:
+- `:hover` - when element is under cursor
+- `:focus`, `:focus-visible`, `:focus-within` - when element is in focus
 
 # Style properties
 Style properties is used to describe style of some state. Style properties passed to VegtexStyle callback as `Style` argument.
