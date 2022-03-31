@@ -1,4 +1,4 @@
-_Navigation_:
+## _Navigation_:
 * **Core**
     * [VegtexComponent](https://github.com/Proxymal/Vegtex/wiki/VegtexComponent)
     * [VegtexGlobals](https://github.com/Proxymal/Vegtex/wiki/VegtexGlobals)
