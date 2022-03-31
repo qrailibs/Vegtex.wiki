@@ -1,5 +1,3 @@
-
-***
 _Navigation_:
 * **Core**
     * [VegtexComponent](https://github.com/Proxymal/Vegtex/wiki/VegtexComponent)
