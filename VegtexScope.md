@@ -65,3 +65,26 @@ new vegtex.VegtexScope('my-scope', {
     } 
 })
 ```
+
+# Binding
+You can use **binding** to bind fields to the scope variables. Example:
+```html
+<div @scope="my-scope">
+    <input @bind="name">
+    <input @bind="pass">
+    <button @click="printData">Show data in console!</button>
+</div>
+```
+```js
+new vegtex.VegtexScope('my-scope', {
+    name: null,
+    pass: null,
+
+    printData() {
+        console.log(this.name, this.pass)
+    } 
+})
+```
+
+# Templating
+Documentation soon.
