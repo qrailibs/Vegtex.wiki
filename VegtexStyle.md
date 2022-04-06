@@ -8,8 +8,8 @@ const style = new vegtex.VegtexStyle((Style) => ({
     ':host': [ Style.TextColor.rgb(0, 0, 0) ],
     ':hover': [ Style.TextColor.rgb(60, 60, 60) ]
 
-    /* 'STATE OR SELECTOR': [ /* Style PROPS */ ] */
-)})
+    // 'STATE OR SELECTOR': [ /* Style PROPS */ ]
+}))
 ```
 # Using style
 ## Getting CSS
