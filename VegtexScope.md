@@ -23,11 +23,6 @@ Example:
     <p @ref="myRefValue">Hello!</p>
 </div>
 ```
-```js
-new vegtex.VegtexScope('my-scope', {
-    myRef: { ref: 'myRefValue' }
-})
-```
 
 # Events and Methods
 Inside scope you can create a methods that can be be also event handlers.
@@ -35,14 +30,12 @@ Inside methods you can also access references and variables.
 Example of defining method and accessing reference:
 ```html
 <div @scope="my-scope">
-    <p @ref="myRefValue">Hello!</p>
+    <p @ref="myRef">Hello!</p>
 </div>
 ```
 ```js
 new vegtex.VegtexScope('my-scope', {
     myVar: 1000,
-    myRef: { ref: myRefValue },
-
     myMethod() {
          console.log(this.myVar) // 1000
          console.log(this.myRef.innerText) // Hello!
