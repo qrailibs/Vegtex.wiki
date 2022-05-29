@@ -6,22 +6,46 @@ Example:
 ```html
 <router-view></router-view>
 
-<router-link to="index">Страница входа</router-link>
-<router-link to="register">Страница регистрации</router-link>
+<router-link to="index">Index</router-link>
+<router-link to="register">Register</router-link>
 ```
 ```js
+// main.js
+
 // Pages
-import login from './views/login'
-import register from './views/register'
-import _404 from './views/404'
+import login from './views/login.js'
+import register from './views/register.js'
 
 // App
 const routes = {
     'index': login,
-    'register': register,
-    '404': _404
+    'register': register
 }
 vegtex.createRouter(routes)
+```
+```js
+// login.js
+import vegtex from 'vegtex'
+
+export default new vegtex.VegtexComponent(null, {
+    template() {
+        return `
+            <p>Login Page</p>
+        `
+    }
+})
+```
+```js
+// register.js
+import vegtex from 'vegtex'
+
+export default new vegtex.VegtexComponent(null, {
+    template() {
+        return `
+            <p>Register Page</p>
+        `
+    }
+})
 ```
 
 # Modes
