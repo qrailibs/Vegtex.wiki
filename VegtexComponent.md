@@ -33,8 +33,40 @@ export default new vegtex.VegtexComponent('my-component', {
 ```html
 <my-component></my-component>
 ```
+And after page will be loaded and rendered in DOM you will see:
+```html
+<my-component><p>Hello World</p></my-component>
+```
 
 # Styling
+Component styling offers easy styling without any CSS. The styling method is called **JSS**. To define component's style just create a `style(Style)` method:
+```js
+// components/my-component.js
+import vegtex from 'vegtex'
+
+export default new vegtex.VegtexComponent('my-component', {
+    template() {
+        return `<p>Hello world</p>`
+    },
+
+    style: (Style) => ({
+        // Selectors
+        
+        // To style the component tag
+        ':host' => [
+            Style.Margin.All.px(10),
+            Style.BgColor.black
+        ],
+
+        // To style the <p> inside component
+        'p' => [
+            Style.TextColor.white
+        ]
+    })
+})
+```
+
+> Check the `VegtexStyle` documentation for details, because the `style(Style)` method is equivalent of `new VegtexStyle((Style)=>({}))`.
 
 # State
 
