@@ -60,8 +60,8 @@ const textStyle = new vegtex.VegtexStyle((Style) => ({
 new vegtex.VegtexComponent('my-component', {
     template() {
         return `
-            <h1 style="${titleStyle}">Заголовок</h1>
-            <p style="${textStyle}">Какой-либо текст</p>
+            <h1 style="${titleStyle}">Some title</h1>
+            <p style="${textStyle}">Some text here</p>
         `
     }
 })
@@ -75,8 +75,8 @@ import vegtex from 'vegtex'
 new vegtex.VegtexComponent('my-component', {
     template() {
         return `
-            <h1>Заголовок</h1>
-            <p>Какой-либо текст</p>
+            <h1>Title</h1>
+            <p>And some text</p>
         `
     },
     style: (Style) => ({
@@ -97,6 +97,8 @@ Also any other CSS states can be defined.
 Known states:
 - `:hover` - when element is under cursor
 - `:focus`, `:focus-visible`, `:focus-within` - when element is in focus
+
+> But also you can specify any existing CSS selector/pseudo-selector
 
 # Style properties
 Style properties is used to describe style of some state. Style properties passed to VegtexStyle callback as `Style` argument.
@@ -235,3 +237,4 @@ All available style properties:
         - `Style.Padding.All.fill`
 - `Style.AutoContent` - apply auto-flow to the content (*display: flex*)
 - `Style.Custom(cssProp, cssValue)` - apply custom css property and value 
+- `Style.Force(styleProp)` - force property to be applied as important
